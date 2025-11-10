@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚑 Register - Smart Ambulance</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .register-container { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 500px; width: 90%; }
+        h1 { color: #e74c3c; text-align: center; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        .register-btn { background: #27ae60; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 1rem; }
+        .register-btn:hover { background: #229954; }
+        .error { color: #e74c3c; text-align: center; margin-top: 1rem; }
+        .back-link { text-align: center; margin-top: 1rem; }
+        .back-link a { color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1>🚑 Register New User</h1>
+        
+        <form method="POST" action="/register">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact">Contact Number:</label>
+                <input type="tel" id="contact" name="contact" placeholder="+91-9876543210" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="user_type">User Type:</label>
+                <select id="user_type" name="user_type" required>
+                    <option value="">Select User Type</option>
+                    <option value="citizen">Citizen</option>
+                    <option value="driver">Ambulance Driver</option>
+                    <option value="hospital">Hospital Staff</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="district">District:</label>
+                <select id="district" name="district" required>
+                    <option value="">Select District</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                    <option value="Madurai">Madurai</option>
+                    <option value="Salem">Salem</option>
+                    <option value="Tirunelveli">Tirunelveli</option>
+                    <option value="Thanjavur">Thanjavur</option>
+                    <option value="Erode">Erode</option>
+                    <option value="Vellore">Vellore</option>
+                    <option value="Trichy">Trichy</option>
+                    <option value="Thoothukudi">Thoothukudi</option>
+                    <option value="Kanyakumari">Kanyakumari</option>
+                    <option value="Dindigul">Dindigul</option>
+                    <option value="Karur">Karur</option>
+                    <option value="Namakkal">Namakkal</option>
+                    <option value="Krishnagiri">Krishnagiri</option>
+                    <option value="Dharmapuri">Dharmapuri</option>
+                    <option value="Cuddalore">Cuddalore</option>
+                    <option value="Villupuram">Villupuram</option>
+                    <option value="Puducherry">Puducherry</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+        
+        <div class="back-link">
+            <p>Already have an account? <a href="/">Login here</a></p>
+        </div>
+        
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>

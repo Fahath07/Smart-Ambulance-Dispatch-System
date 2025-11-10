@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 Hospital Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .header { background: rgba(255,255,255,0.1); padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { color: white; }
+        .logout-btn { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; }
+        .container { padding: 2rem; }
+        .dashboard-card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 2rem; }
+        .bed-counter { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
+        .bed-input { width: 80px; padding: 5px; border: 1px solid #ddd; border-radius: 3px; }
+        .btn { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #2980b9; }
+        .incoming-patient { background: #fff3cd; border: 1px solid #ffeaa7; padding: 1rem; border-radius: 5px; margin: 0.5rem 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏥 Hospital Management Dashboard</h1>
+        <a href="/logout"><button class="logout-btn">Logout</button></a>
+    </div>
+    
+    <div class="container">
+        <div class="dashboard-card">
+            <h2>Hospital Information</h2>
+            <p><strong>Hospital:</strong> {{ session.name }}</p>
+            <p><strong>Hospital ID:</strong> {{ session.hospital_id }}</p>
+            <p><strong>Status:</strong> Active</p>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Bed Management</h2>
+            <div class="bed-counter">
+                <label>Available Beds:</label>
+                <input type="number" id="bedCount" class="bed-input" value="15" min="0">
+                <button class="btn" onclick="updateBeds()">Update</button>
+            </div>
+            
+            <div class="bed-counter">
+                <label>ICU Beds:</label>
+                <input type="number" id="icuBeds" class="bed-input" value="5" min="0">
+                <button class="btn" onclick="updateICU()">Update</button>
+            </div>
+            
+            <div class="bed-counter">
+                <label>Emergency Beds:</label>
+                <input type="number" id="emergencyBeds" class="bed-input" value="8" min="0">
+                <button class="btn" onclick="updateEmergency()">Update</button>
+            </div>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Incoming Patients</h2>
+            <div id="incomingPatients">
+                <div class="incoming-patient">
+                    <h4>🚑 Ambulance A001 - ETA: 5 minutes</h4>
+                    <p>Emergency case - Chest pain</p>
+                    <button class="btn">Prepare Room</button>
+                </div>
+                <div class="incoming-patient">
+                    <h4>🚑 Ambulance A003 - ETA: 12 minutes</h4>
+                    <p>Accident case - Multiple injuries</p>
+                    <button class="btn">Prepare Room</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Hospital Statistics</h2>
+            <p><strong>Patients Admitted Today:</strong> 23</p>
+            <p><strong>Patients Discharged:</strong> 18</p>
+            <p><strong>Emergency Cases:</strong> 7</p>
+            <p><strong>Bed Occupancy:</strong> 78%</p>
+        </div>
+    </div>
+
+    <script>
+        function updateBeds() {
+            const bedCount = document.getElementById('bedCount').value;
+            alert(`Available beds updated to: ${bedCount}`);
+        }
+        
+        function updateICU() {
+            const icuBeds = document.getElementById('icuBeds').value;
+            alert(`ICU beds updated to: ${icuBeds}`);
+        }
+        
+        function updateEmergency() {
+            const emergencyBeds = document.getElementById('emergencyBeds').value;
+            alert(`Emergency beds updated to: ${emergencyBeds}`);
+        }
+        
+        // Simulate incoming patients
+        setInterval(() => {
+            if (Math.random() < 0.2) {
+                addIncomingPatient();
+            }
+        }, 15000);
+        
+        function addIncomingPatient() {
+            const patients = document.getElementById('incomingPatients');
+            const ambulanceId = 'A' + String(Math.floor(Math.random() * 25) + 1).padStart(3, '0');
+            const eta = Math.floor(Math.random() * 20) + 3;
+            
+            const patientDiv = document.createElement('div');
+            patientDiv.className = 'incoming-patient';
+            patientDiv.innerHTML = `
+                <h4>🚑 Ambulance ${ambulanceId} - ETA: ${eta} minutes</h4>
+                <p>Emergency case - Medical emergency</p>
+                <button class="btn">Prepare Room</button>
+            `;
+            
+            patients.appendChild(patientDiv);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚑 Smart Ambulance Dispatch</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; max-width: 400px; width: 90%; }
+        h1 { color: #e74c3c; margin-bottom: 1rem; font-size: 1.8rem; }
+        .emergency-btn { background: #e74c3c; color: white; border: none; padding: 20px 40px; font-size: 1.2rem; border-radius: 50px; cursor: pointer; margin: 20px 0; transition: all 0.3s; }
+        .emergency-btn:hover { background: #c0392b; transform: scale(1.05); }
+        .emergency-btn:disabled { background: #bdc3c7; cursor: not-allowed; transform: none; }
+        .result { margin-top: 20px; padding: 15px; background: #ecf0f1; border-radius: 10px; text-align: left; display: none; }
+        .loading { color: #3498db; font-weight: bold; }
+        .success { color: #27ae60; }
+        .error { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚑 Emergency Ambulance</h1>
+        <p>Click the button below to request the nearest ambulance to your current location</p>
+        
+        <button id="emergencyBtn" class="emergency-btn">🆘 EMERGENCY - GET AMBULANCE</button>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        const emergencyBtn = document.getElementById('emergencyBtn');
+        const result = document.getElementById('result');
+
+        emergencyBtn.addEventListener('click', function() {
+            if (!navigator.geolocation) {
+                showResult('Geolocation is not supported by this browser.', 'error');
+                return;
+            }
+
+            emergencyBtn.disabled = true;
+            emergencyBtn.textContent = '📍 Getting your location...';
+            showResult('Getting your current location...', 'loading');
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    emergencyBtn.textContent = '🚑 Finding nearest ambulance...';
+                    showResult('Finding nearest ambulance...', 'loading');
+
+                    fetch('/dispatch', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            latitude: lat,
+                            longitude: lon
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            let resultHTML = `
+                                <h3>📢 DISPATCH DECISION</h3>
+                                <hr style="margin: 10px 0;">
+                                <p><strong>🚑 Ambulance:</strong> ${data.ambulance.id}</p>
+                                <p><strong>📋 Registration:</strong> ${data.ambulance.registration}</p>
+                                <p><strong>🏥 Hospital:</strong> ${data.ambulance.name}</p>
+                                <p><strong>📍 District:</strong> ${data.ambulance.district}</p>
+                                <p><strong>📞 Contact:</strong> ${data.ambulance.contact}</p>
+                                <p><strong>📏 Distance:</strong> ${data.ambulance.distance} km</p>
+                            `;
+                            
+                            if (data.hospital) {
+                                resultHTML += `
+                                    <hr style="margin: 10px 0;">
+                                    <p><strong>🏥 Destination Hospital:</strong> ${data.hospital.name}</p>
+                                    <p><strong>🛏️ Available Beds:</strong> ${data.hospital.beds}</p>
+                                    <p><strong>📍 District:</strong> ${data.hospital.district}</p>
+                                    <p><strong>📞 Hospital Contact:</strong> ${data.hospital.contact}</p>
+                                `;
+                            } else {
+                                resultHTML += `<p style="color: #e74c3c;"><strong>⚠️ Warning:</strong> No hospital beds available!</p>`;
+                            }
+                            
+                            resultHTML += `<p style="color: #27ae60; font-weight: bold; margin-top: 15px; padding: 10px; background: #d5f4e6; border-radius: 5px;">✅ Emergency alert sent to ambulance driver!</p>`;
+                            
+                            showResult(resultHTML, 'success');
+                        } else {
+                            showResult('Failed to dispatch ambulance. Please try again.', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        showResult('Error: ' + error.message, 'error');
+                    })
+                    .finally(() => {
+                        emergencyBtn.disabled = false;
+                        emergencyBtn.textContent = '🆘 EMERGENCY - GET AMBULANCE';
+                    });
+                },
+                function(error) {
+                    let errorMsg = 'Unable to get your location. ';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMsg += 'Please allow location access.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMsg += 'Location information unavailable.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMsg += 'Location request timed out.';
+                            break;
+                    }
+                    showResult(errorMsg, 'error');
+                    emergencyBtn.disabled = false;
+                    emergencyBtn.textContent = '🆘 EMERGENCY - GET AMBULANCE';
+                }
+            );
+        });
+
+        function showResult(message, type) {
+            result.innerHTML = message;
+            result.className = `result ${type}`;
+            result.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

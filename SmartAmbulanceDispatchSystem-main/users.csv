@@ -1,0 +1,12 @@
+user_type,username,password,name,contact,ambulance_id,hospital_id,district
+admin,admin,admin123,System Administrator,+91-9876543210,,,Chennai
+citizen,citizen1,pass123,Rajesh Kumar,+91-9876543211,,,Chennai
+citizen,citizen2,pass123,Priya Sharma,+91-9876543212,,,Coimbatore
+driver,driver1,pass123,Murugan S,+91-9876543213,A001,,Chennai
+driver,driver2,pass123,Ravi Kumar,+91-9876543214,A002,,Chennai
+driver,driver3,pass123,Selvam P,+91-9876543215,A006,,Coimbatore
+driver,driver4,pass123,Karthik R,+91-9876543216,A011,,Salem
+hospital,hospital1,pass123,Apollo Chennai Admin,+91-44-28296000,,H001,Chennai
+hospital,hospital2,pass123,Fortis Malar Admin,+91-44-42289999,,H002,Chennai
+hospital,hospital3,pass123,CMC Coimbatore Admin,+91-422-2570170,,H011,Coimbatore
+hospital,hospital4,pass123,Madurai Medical Admin,+91-452-2530530,,H016,Madurai

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👨‍💼 Admin Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .header { background: rgba(255,255,255,0.1); padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { color: white; }
+        .logout-btn { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; }
+        .container { padding: 2rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #3498db; }
+        .dashboard-card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 2rem; }
+        .btn { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #2980b9; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👨‍💼 System Administrator Dashboard</h1>
+        <a href="/logout"><button class="logout-btn">Logout</button></a>
+    </div>
+    
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalAmbulances">25</div>
+                <div>Total Ambulances</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalHospitals">40</div>
+                <div>Total Hospitals</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="availableBeds">450</div>
+                <div>Available Beds</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">12</div>
+                <div>System Users</div>
+            </div>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>System Overview</h2>
+            <button class="btn" onclick="refreshStats()">Refresh Statistics</button>
+            <button class="btn" onclick="exportData()">Export Data</button>
+            <button class="btn" onclick="systemHealth()">System Health</button>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Active Ambulances</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Registration</th>
+                        <th>Hospital</th>
+                        <th>District</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A001</td>
+                        <td>TN33AB1234</td>
+                        <td>Apollo Hospital Chennai</td>
+                        <td>Chennai</td>
+                        <td>🟢 Available</td>
+                    </tr>
+                    <tr>
+                        <td>A002</td>
+                        <td>TN01BC5678</td>
+                        <td>Fortis Malar Hospital</td>
+                        <td>Chennai</td>
+                        <td>🔴 Busy</td>
+                    </tr>
+                    <tr>
+                        <td>A006</td>
+                        <td>TN37IJ1234</td>
+                        <td>Coimbatore Medical College</td>
+                        <td>Coimbatore</td>
+                        <td>🟢 Available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Hospital Bed Status</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>District</th>
+                        <th>Available Beds</th>
+                        <th>Occupancy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Apollo Hospital Chennai</td>
+                        <td>Chennai</td>
+                        <td>15</td>
+                        <td>75%</td>
+                    </tr>
+                    <tr>
+                        <td>CMC Vellore</td>
+                        <td>Vellore</td>
+                        <td>45</td>
+                        <td>60%</td>
+                    </tr>
+                    <tr>
+                        <td>Madurai Medical College</td>
+                        <td>Madurai</td>
+                        <td>35</td>
+                        <td>80%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Recent Emergency Calls</h2>
+            <div id="emergencyCalls">
+                <p>📞 Emergency call from Chennai - Ambulance A001 dispatched</p>
+                <p>📞 Emergency call from Coimbatore - Ambulance A006 dispatched</p>
+                <p>📞 Emergency call from Madurai - Ambulance A009 dispatched</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function refreshStats() {
+            fetch('/admin/stats')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success !== false) {
+                        document.getElementById('totalAmbulances').textContent = data.total_ambulances;
+                        document.getElementById('totalHospitals').textContent = data.total_hospitals;
+                        document.getElementById('availableBeds').textContent = data.available_beds;
+                        document.getElementById('totalUsers').textContent = data.total_users;
+                        alert('Statistics refreshed successfully!');
+                    }
+                })
+                .catch(error => {
+                    alert('Error refreshing statistics');
+                });
+        }
+        
+        function exportData() {
+            alert('Data export initiated. CSV file will be downloaded.');
+        }
+        
+        function systemHealth() {
+            alert('System Status: All services operational ✅');
+        }
+        
+        // Auto-refresh stats every 30 seconds
+        setInterval(refreshStats, 30000);
+        
+        // Simulate new emergency calls
+        setInterval(() => {
+            if (Math.random() < 0.3) {
+                addEmergencyCall();
+            }
+        }, 20000);
+        
+        function addEmergencyCall() {
+            const callsDiv = document.getElementById('emergencyCalls');
+            const districts = ['Chennai', 'Coimbatore', 'Madurai', 'Salem', 'Trichy'];
+            const ambulances = ['A001', 'A002', 'A006', 'A009', 'A011'];
+            
+            const district = districts[Math.floor(Math.random() * districts.length)];
+            const ambulance = ambulances[Math.floor(Math.random() * ambulances.length)];
+            
+            const newCall = document.createElement('p');
+            newCall.textContent = `📞 Emergency call from ${district} - Ambulance ${ambulance} dispatched`;
+            
+            callsDiv.insertBefore(newCall, callsDiv.firstChild);
+            
+            // Keep only last 5 calls
+            while (callsDiv.children.length > 5) {
+                callsDiv.removeChild(callsDiv.lastChild);
+            }
+        }
+    </script>
+</body>
+</html>

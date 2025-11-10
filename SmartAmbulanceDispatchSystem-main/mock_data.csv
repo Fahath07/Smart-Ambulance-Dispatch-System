@@ -1,0 +1,66 @@
+entity_type,id,name,latitude,longitude,beds_available,registration_number,district,contact
+ambulance,A001,Apollo Hospital Chennai,13.0827,80.2707,,TN33AB1234,Chennai,+91-44-28296000
+ambulance,A002,Fortis Malar Hospital,13.0067,80.2206,,TN01BC5678,Chennai,+91-44-42289999
+ambulance,A003,SIMS Hospital Vadapalani,13.0526,80.2129,,TN09CD9012,Chennai,+91-44-42962962
+ambulance,A004,Stanley Medical College,13.0989,80.2914,,TN07EF3456,Chennai,+91-44-25281351
+ambulance,A005,Rajiv Gandhi Govt Hospital,13.1358,80.2101,,TN33GH7890,Chennai,+91-44-25910102
+ambulance,A006,Coimbatore Medical College,11.0168,76.9558,,TN37IJ1234,Coimbatore,+91-422-2570170
+ambulance,A007,Kovai Medical Center,11.0510,76.9638,,TN38KL5678,Coimbatore,+91-422-4324324
+ambulance,A008,PSG Hospitals Coimbatore,11.0230,76.9350,,TN11MN9012,Coimbatore,+91-422-2570170
+ambulance,A009,Madurai Medical College,9.9252,78.1198,,TN58OP3456,Madurai,+91-452-2530530
+ambulance,A010,Meenakshi Mission Hospital,9.9312,78.1188,,TN59QR7890,Madurai,+91-452-2589589
+ambulance,A011,Salem Government Hospital,11.6643,78.1460,,TN28ST1234,Salem,+91-427-2212345
+ambulance,A012,Manipal Hospital Salem,11.6590,78.1350,,TN29UV5678,Salem,+91-427-2300300
+ambulance,A013,Tirunelveli Medical College,8.7139,77.7567,,TN72WX9012,Tirunelveli,+91-462-2572572
+ambulance,A014,Tirunelveli Govt Hospital,8.7289,77.6878,,TN73YZ3456,Tirunelveli,+91-462-2331331
+ambulance,A015,Thanjavur Medical College,10.7905,79.1378,,TN48AB7890,Thanjavur,+91-4362-282828
+ambulance,A016,Erode Government Hospital,11.3410,77.7172,,TN86CD1234,Erode,+91-424-2255255
+ambulance,A017,Vellore CMC Hospital,12.9165,79.1325,,TN32EF5678,Vellore,+91-416-2282020
+ambulance,A018,Vellore Government Hospital,12.9249,79.1353,,TN32GH9012,Vellore,+91-416-2274274
+ambulance,A019,Trichy SRM Hospital,10.7905,78.7047,,TN81IJ3456,Trichy,+91-431-2460460
+ambulance,A020,Trichy Government Hospital,10.8155,78.6856,,TN45KL7890,Trichy,+91-431-2414141
+ambulance,A021,Thoothukudi Government Hospital,8.7642,78.1348,,TN69MN1234,Thoothukudi,+91-461-2338338
+ambulance,A022,Kanyakumari Government Hospital,8.0883,77.5385,,TN74OP5678,Kanyakumari,+91-4652-246246
+ambulance,A023,Dindigul Government Hospital,10.3673,77.9803,,TN45QR9012,Dindigul,+91-451-2420420
+ambulance,A024,Karur Government Hospital,10.9601,78.0766,,TN32ST3456,Karur,+91-4324-220220
+ambulance,A025,Namakkal Government Hospital,11.2189,78.1677,,TN37UV7890,Namakkal,+91-4286-220220
+hospital,H001,Apollo Hospital Chennai,13.0827,80.2707,15,,Chennai,+91-44-28296000
+hospital,H002,Fortis Malar Hospital Adyar,13.0067,80.2206,8,,Chennai,+91-44-42289999
+hospital,H003,SIMS Hospital Vadapalani,13.0526,80.2129,12,,Chennai,+91-44-42962962
+hospital,H004,Stanley Medical College Hospital,13.0989,80.2914,25,,Chennai,+91-44-25281351
+hospital,H005,Rajiv Gandhi Government Hospital,13.1358,80.2101,30,,Chennai,+91-44-25910102
+hospital,H006,Global Health City Chennai,13.0380,80.2460,10,,Chennai,+91-44-44777000
+hospital,H007,Sankara Nethralaya Chennai,13.0633,80.2317,5,,Chennai,+91-44-28271616
+hospital,H008,Vijaya Hospital Chennai,13.0581,80.2205,7,,Chennai,+91-44-42431919
+hospital,H009,Gleneagles Global Health City,13.0721,80.2475,18,,Chennai,+91-44-44777000
+hospital,H010,Dr Mehta Hospital Chennai,12.9791,80.2185,6,,Chennai,+91-44-42194219
+hospital,H011,Coimbatore Medical College Hospital,11.0168,76.9558,40,,Coimbatore,+91-422-2570170
+hospital,H012,Kovai Medical Center Hospital,11.0510,76.9638,20,,Coimbatore,+91-422-4324324
+hospital,H013,PSG Hospitals Coimbatore,11.0230,76.9350,15,,Coimbatore,+91-422-2570170
+hospital,H014,Ganga Hospital Coimbatore,11.0104,76.9297,12,,Coimbatore,+91-422-2485485
+hospital,H015,Sri Ramakrishna Hospital,11.0037,76.9629,18,,Coimbatore,+91-422-2499499
+hospital,H016,Madurai Medical College Hospital,9.9252,78.1198,35,,Madurai,+91-452-2530530
+hospital,H017,Meenakshi Mission Hospital,9.9312,78.1188,14,,Madurai,+91-452-2589589
+hospital,H018,Apollo Speciality Hospital Madurai,9.9195,78.1090,10,,Madurai,+91-452-2580580
+hospital,H019,Vadamalayan Hospital Madurai,9.9370,78.1210,8,,Madurai,+91-452-2370370
+hospital,H020,Salem Government Hospital,11.6643,78.1460,28,,Salem,+91-427-2212345
+hospital,H021,Manipal Hospital Salem,11.6590,78.1350,16,,Salem,+91-427-2300300
+hospital,H022,Vinayaka Mission Hospital Salem,11.6500,78.1400,12,,Salem,+91-427-2444444
+hospital,H023,Tirunelveli Medical College Hospital,8.7139,77.7567,32,,Tirunelveli,+91-462-2572572
+hospital,H024,Tirunelveli Government Hospital,8.7289,77.6878,22,,Tirunelveli,+91-462-2331331
+hospital,H025,Thanjavur Medical College Hospital,10.7905,79.1378,26,,Thanjavur,+91-4362-282828
+hospital,H026,Erode Government Hospital,11.3410,77.7172,24,,Erode,+91-424-2255255
+hospital,H027,Christian Medical College Vellore,12.9165,79.1325,45,,Vellore,+91-416-2282020
+hospital,H028,Vellore Government Hospital,12.9249,79.1353,30,,Vellore,+91-416-2274274
+hospital,H029,SRM Medical College Hospital Trichy,10.7905,78.7047,20,,Trichy,+91-431-2460460
+hospital,H030,Trichy Government Hospital,10.8155,78.6856,25,,Trichy,+91-431-2414141
+hospital,H031,Thoothukudi Government Hospital,8.7642,78.1348,18,,Thoothukudi,+91-461-2338338
+hospital,H032,Kanyakumari Government Hospital,8.0883,77.5385,15,,Kanyakumari,+91-4652-246246
+hospital,H033,Dindigul Government Hospital,10.3673,77.9803,20,,Dindigul,+91-451-2420420
+hospital,H034,Karur Government Hospital,10.9601,78.0766,16,,Karur,+91-4324-220220
+hospital,H035,Namakkal Government Hospital,11.2189,78.1677,14,,Namakkal,+91-4286-220220
+hospital,H036,Puducherry JIPMER,11.9416,79.8083,50,,Puducherry,+91-413-2272380
+hospital,H037,Krishnagiri Government Hospital,12.5186,78.2137,18,,Krishnagiri,+91-4343-222222
+hospital,H038,Dharmapuri Government Hospital,12.1211,78.1583,16,,Dharmapuri,+91-4342-268268
+hospital,H039,Cuddalore Government Hospital,11.7480,79.7714,20,,Cuddalore,+91-4142-238238
+hospital,H040,Villupuram Government Hospital,11.9401,79.4861,22,,Villupuram,+91-4146-222333

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚑 Driver Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .header { background: rgba(255,255,255,0.1); padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { color: white; }
+        .logout-btn { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; }
+        .container { padding: 2rem; }
+        .dashboard-card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 2rem; }
+        .status-indicator { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .available { background: #27ae60; }
+        .busy { background: #e74c3c; }
+        .btn { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #2980b9; }
+        .emergency-alert { background: #e74c3c; color: white; padding: 1rem; border-radius: 10px; margin: 1rem 0; display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚑 Ambulance Driver Dashboard</h1>
+        <a href="/logout"><button class="logout-btn">Logout</button></a>
+    </div>
+    
+    <div class="container">
+        <div class="dashboard-card">
+            <h2>Driver Status</h2>
+            <p><strong>Name:</strong> {{ session.name }}</p>
+            <p><strong>Ambulance ID:</strong> {{ session.ambulance_id }}</p>
+            <p><strong>Status:</strong> <span class="status-indicator available"></span>Available</p>
+            
+            <button class="btn" onclick="toggleStatus()">Change Status</button>
+            <button class="btn" onclick="updateLocation()">Update Location</button>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Emergency Alerts</h2>
+            <div id="emergencyAlerts">
+                <p>No active emergency calls</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-card">
+            <h2>Recent Trips</h2>
+            <p>Trip #001 - Completed - 2.5 km</p>
+            <p>Trip #002 - Completed - 4.1 km</p>
+            <p>Trip #003 - Completed - 1.8 km</p>
+        </div>
+    </div>
+
+    <script>
+        let isAvailable = true;
+        
+        function toggleStatus() {
+            isAvailable = !isAvailable;
+            const indicator = document.querySelector('.status-indicator');
+            const statusText = indicator.nextSibling;
+            
+            if (isAvailable) {
+                indicator.className = 'status-indicator available';
+                statusText.textContent = 'Available';
+            } else {
+                indicator.className = 'status-indicator busy';
+                statusText.textContent = 'Busy';
+            }
+        }
+        
+        function updateLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    alert('Location updated successfully!');
+                });
+            }
+        }
+        
+        // Simulate emergency alerts
+        setInterval(() => {
+            if (Math.random() < 0.1 && isAvailable) {
+                showEmergencyAlert();
+            }
+        }, 10000);
+        
+        function showEmergencyAlert() {
+            const alertsDiv = document.getElementById('emergencyAlerts');
+            alertsDiv.innerHTML = `
+                <div class="emergency-alert" style="display: block;">
+                    <h3>🚨 EMERGENCY CALL</h3>
+                    <p>Location: Chennai, Tamil Nadu</p>
+                    <p>Distance: 2.3 km</p>
+                    <button class="btn" onclick="acceptCall()">Accept</button>
+                    <button class="btn" onclick="declineCall()">Decline</button>
+                </div>
+            `;
+        }
+        
+        function acceptCall() {
+            alert('Emergency call accepted! Navigate to location.');
+            document.getElementById('emergencyAlerts').innerHTML = '<p>En route to emergency location...</p>';
+        }
+        
+        function declineCall() {
+            document.getElementById('emergencyAlerts').innerHTML = '<p>No active emergency calls</p>';
+        }
+    </script>
+</body>
+</html>
